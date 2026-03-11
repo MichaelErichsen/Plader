@@ -205,7 +205,6 @@ public class OpretDialog extends Dialog {
 		comboKlassisk.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
 		comboKlassisk.add("NEJ");
 		comboKlassisk.add("JA");
-		comboKlassisk.select(0);
 
 		lblOprettet = new Label(shlOpretEnNy, SWT.NONE);
 		lblOprettet.setFont(localResourceManager.create(FontDescriptor.createFrom("Segoe UI", 12, SWT.NORMAL)));
