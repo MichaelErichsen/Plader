@@ -1,6 +1,6 @@
 package net.myerichsen.plader;
 
-import static net.myerichsen.plader.Konstanter.GODADDY_URL;
+import static net.myerichsen.plader.Konstanter.LOCAL_POSTGRESQL_URL;
 import static net.myerichsen.plader.Konstanter.PASSWORD;
 import static net.myerichsen.plader.Konstanter.USERID;
 
@@ -297,9 +297,9 @@ public class OpretDialog extends Dialog {
 			props.setProperty("password", PASSWORD);
 			props.setProperty("useSSL", "true");
 
-			final var connection = DriverManager.getConnection(GODADDY_URL, props);
+			final var connection = DriverManager.getConnection(LOCAL_POSTGRESQL_URL, props);
 
-			final var insert = "INSERT INTO PLADE (FORLAG, NUMMER, KUNSTNER, TITEL, VOLUME, MEDIUM, ANTAL, AAR, OPRETTET, KLASSISK) "
+			final var insert = "INSERT INTO \"PLADE\" (FORLAG, NUMMER, KUNSTNER, TITEL, VOLUME, MEDIUM, ANTAL, AAR, OPRETTET, KLASSISK) "
 					+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 			final var statement = connection.prepareStatement(insert);

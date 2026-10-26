@@ -1,9 +1,10 @@
 package net.myerichsen.plader.batch;
 
-import static net.myerichsen.plader.Konstanter.GODADDY_URL;
+import static net.myerichsen.plader.Konstanter.LOCAL_POSTGRESQL_URL;
 import static net.myerichsen.plader.Konstanter.PASSWORD;
 import static net.myerichsen.plader.Konstanter.USERID;
 
+import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
@@ -21,11 +22,11 @@ public class RetTilKlassisk {
 	 * @param args
 	 */
 	public static void main(String[] args) {
-		final String[] strenge = { "Albéniz", "Albinoni", "Beethoven", "Bizet", "Borodin", "Brahms", "Debussy", "Delibes",
-				"Donizetti", "Dvorak", "Elgar", "Faur", "Gade", "Gershwin", "Grieg", "Holst", "I Musici", "Janácek",
-				"Khat", "Kunzen", "Langg", "Mahler", "Mendelsohn", "Mozart", "Nielsen", "Orff", "Porgy", "Proko",
-				"Puccini", "Ravel", "Rimsk", "Satie", "Shosta", "Sibelius", "Smetana", "Strauss", "Tjai", "Verdi",
-				"Vivaldi" };
+		final String[] strenge = { "Albéniz", "Albinoni", "Beethoven", "Bizet", "Borodin", "Brahms", "Debussy",
+				"Delibes", "Donizetti", "Dvorak", "Elgar", "Faur", "Gade", "Gershwin", "Grieg", "Holst", "I Musici",
+				"Janácek", "Khat", "Kunzen", "Langg", "Mahler", "Mendelsohn", "Mozart", "Nielsen", "Orff", "Porgy",
+				"Proko", "Puccini", "Ravel", "Rimsk", "Satie", "Shosta", "Sibelius", "Smetana", "Strauss", "Tjai",
+				"Verdi", "Vivaldi" };
 
 		final var props = new Properties();
 		props.setProperty("user", USERID);
@@ -33,8 +34,8 @@ public class RetTilKlassisk {
 		props.setProperty("useSSL", "true");
 
 		try {
-			final var connection = DriverManager.getConnection(GODADDY_URL, props);
-			final var psU = connection.prepareStatement("UPDATE PLADE SET KLASSISK = 'JA' WHERE KUNSTNER LIKE ?");
+			Connection connection = DriverManager.getConnection(LOCAL_POSTGRESQL_URL, "postgres", "admin");
+			final var psU = connection.prepareStatement("UPDATE \"PLADE\" SET KLASSISK = 'JA' WHERE KUNSTNER LIKE ?");
 
 			for (final String element : strenge) {
 

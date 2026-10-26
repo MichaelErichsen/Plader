@@ -1,9 +1,10 @@
 package net.myerichsen.plader;
 
-import static net.myerichsen.plader.Konstanter.GODADDY_URL;
+import static net.myerichsen.plader.Konstanter.LOCAL_POSTGRESQL_URL;
 import static net.myerichsen.plader.Konstanter.PASSWORD;
 import static net.myerichsen.plader.Konstanter.USERID;
 
+import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -253,7 +254,7 @@ public class FilterDialog extends Dialog {
 			return list;
 		}
 
-		final var sb = new StringBuilder("SELECT * FROM PLADE WHERE LOWER (");
+		final var sb = new StringBuilder("SELECT * FROM \"PLADE\" WHERE LOWER (");
 
 		if (!textForlag.getText().isBlank()) {
 			fieldNames[i] = "FORLAG";
@@ -303,7 +304,7 @@ public class FilterDialog extends Dialog {
 			props.setProperty("password", PASSWORD);
 			props.setProperty("useSSL", "true");
 
-			final var connection = DriverManager.getConnection(GODADDY_URL, props);
+			final var connection = DriverManager.getConnection(LOCAL_POSTGRESQL_URL, props);
 			statement = connection.prepareStatement(query);
 
 			for (var j = 0; j < i; j++) {
@@ -359,7 +360,7 @@ public class FilterDialog extends Dialog {
 			return list;
 		}
 
-		final var sb = new StringBuilder("SELECT * FROM PLADE WHERE LOWER (");
+		final var sb = new StringBuilder("SELECT * FROM \"PLADE\" WHERE LOWER (");
 
 		if (!textForlag.getText().isBlank()) {
 			fieldNames[i] = "FORLAG";
@@ -409,7 +410,8 @@ public class FilterDialog extends Dialog {
 			props.setProperty("password", PASSWORD);
 			props.setProperty("useSSL", "true");
 
-			final var connection = DriverManager.getConnection(GODADDY_URL, props);
+			Connection connection = DriverManager.getConnection(LOCAL_POSTGRESQL_URL, "postgres", "admin");
+
 			statement = connection.prepareStatement(query);
 
 			for (var j = 0; j < i; j++) {

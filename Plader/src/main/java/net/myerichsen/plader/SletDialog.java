@@ -1,9 +1,10 @@
 package net.myerichsen.plader;
 
-import static net.myerichsen.plader.Konstanter.GODADDY_URL;
+import static net.myerichsen.plader.Konstanter.LOCAL_POSTGRESQL_URL;
 import static net.myerichsen.plader.Konstanter.PASSWORD;
 import static net.myerichsen.plader.Konstanter.USERID;
 
+import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
@@ -257,9 +258,9 @@ public class SletDialog extends Dialog {
 			props.setProperty("password", PASSWORD);
 			props.setProperty("useSSL", "true");
 
-			final var connection = DriverManager.getConnection(GODADDY_URL, props);
+			Connection connection = DriverManager.getConnection(LOCAL_POSTGRESQL_URL, "postgres", "admin");
 
-			final var statement = connection.prepareStatement("DELETE FROM PLADE WHERE FORLAG = ? AND NUMMER = ?");
+			final var statement = connection.prepareStatement("DELETE FROM \"PLADE\" WHERE FORLAG = ? AND NUMMER = ?");
 
 			statement.setString(1, textForlag.getText());
 			statement.setString(2, textNummer.getText());

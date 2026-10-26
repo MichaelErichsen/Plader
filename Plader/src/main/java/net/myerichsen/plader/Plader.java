@@ -1,19 +1,17 @@
 package net.myerichsen.plader;
 
 import static net.myerichsen.plader.Konstanter.DUCKDUCKGO_SEARCH_URL;
-import static net.myerichsen.plader.Konstanter.GODADDY_URL;
-import static net.myerichsen.plader.Konstanter.PASSWORD;
-import static net.myerichsen.plader.Konstanter.USERID;
+import static net.myerichsen.plader.Konstanter.LOCAL_POSTGRESQL_URL;
 
 import java.awt.Desktop;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Properties;
 
 import org.eclipse.jface.resource.FontDescriptor;
 import org.eclipse.jface.resource.JFaceResources;
@@ -55,18 +53,9 @@ public class Plader {
 	 */
 	private static void connectAndPopulateFully(Shell shlErichsensPladesamling) {
 		try {
-//			Change POM to Postgresql if local
-//			connection = DriverManager.getConnection(LOCAL_POSTGRESQL_URL, "postgres", "admin");
+			Connection connection = DriverManager.getConnection(LOCAL_POSTGRESQL_URL, "postgres", "admin");
 
-//			Change POM to MySQL if remote
-			final var props = new Properties();
-			props.setProperty("user", USERID);
-			props.setProperty("password", PASSWORD);
-			props.setProperty("useSSL", "true");
-
-			final var connection = DriverManager.getConnection(GODADDY_URL, props);
-
-			udenFilter = connection.prepareStatement("SELECT * FROM PLADE ORDER BY KUNSTNER, AAR");
+			udenFilter = connection.prepareStatement("SELECT * FROM \"PLADE\" ORDER BY KUNSTNER, AAR");
 
 			rs = udenFilter.executeQuery();
 
